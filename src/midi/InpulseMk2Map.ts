@@ -51,7 +51,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // Browse encoder rotate — scroll track list
-    map['176-0'] = {
+    map['176-1'] = {
         action: 'Browse encoder rotate',
         handler: (value) => {
             const dir = value < 0x40 ? -1 : 1;
@@ -62,7 +62,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // Crossfader
-    map['176-8'] = {
+    map['176-0'] = {
         action: 'Crossfader',
         handler: (value, _da, _db, mixer) => {
             mixer.setCrossfader(value);
@@ -507,7 +507,7 @@ export function buildMidiMap(): MidiMap {
     // ─── CONTINUOUS CONTROLS (CC) ───
 
     // Deck A jog wheel (0xB1 = 177)
-    map['177-34'] = {
+    map['177-10'] = {
         action: 'Deck A — Jog rotation',
         handler: (value, deckA) => {
             if (deckA.scratchEnabled) {
@@ -518,7 +518,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['177-33'] = {
+    map['177-9'] = {
         action: 'Deck A — Jog edge (bend)',
         handler: (value, deckA) => {
             deckA.bend(value);
@@ -526,7 +526,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // Deck A jog shift (0xB4 = 180) — seek
-    map['180-34'] = {
+    map['180-10'] = {
         action: 'Deck A — Jog seek',
         handler: (value, deckA) => {
             deckA.seekFast(value);
@@ -534,7 +534,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['180-33'] = {
+    map['180-9'] = {
         action: 'Deck A — Jog edge seek',
         handler: (value, deckA) => {
             deckA.seekFast(value);
@@ -543,7 +543,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // Deck B jog wheel (0xB2 = 178)
-    map['178-34'] = {
+    map['178-10'] = {
         action: 'Deck B — Jog rotation',
         handler: (value, _da, deckB) => {
             if (deckB.scratchEnabled) {
@@ -554,7 +554,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['178-33'] = {
+    map['178-9'] = {
         action: 'Deck B — Jog edge (bend)',
         handler: (value, _da, deckB) => {
             deckB.bend(value);
@@ -562,7 +562,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // Deck B jog shift (0xB5 = 181)
-    map['181-34'] = {
+    map['181-10'] = {
         action: 'Deck B — Jog seek',
         handler: (value, _da, deckB) => {
             deckB.seekFast(value);
@@ -570,7 +570,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['181-33'] = {
+    map['181-9'] = {
         action: 'Deck B — Jog edge seek',
         handler: (value, _da, deckB) => {
             deckB.seekFast(value);
@@ -579,7 +579,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // Pitch sliders
-    map['177-1'] = {
+    map['177-8'] = {
         action: 'Deck A — Pitch',
         handler: (value, deckA) => {
             const applied = deckA.pitchSoftTakeover.update(value);
@@ -590,7 +590,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['178-1'] = {
+    map['178-8'] = {
         action: 'Deck B — Pitch',
         handler: (value, _da, deckB) => {
             const applied = deckB.pitchSoftTakeover.update(value);
@@ -602,7 +602,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // Volume faders
-    map['177-2'] = {
+    map['177-0'] = {
         action: 'Deck A — Volume',
         handler: (value, deckA) => {
             deckA.setVolume(value);
@@ -610,7 +610,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['178-2'] = {
+    map['178-0'] = {
         action: 'Deck B — Volume',
         handler: (value, _da, deckB) => {
             deckB.setVolume(value);
@@ -619,7 +619,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // EQ knobs
-    map['177-7'] = {
+    map['177-4'] = {
         action: 'Deck A — High EQ',
         handler: (value, deckA) => {
             deckA.eq.setHigh(value);
@@ -627,15 +627,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['177-8'] = {
-        action: 'Deck A — Mid EQ',
-        handler: (value, deckA) => {
-            deckA.eq.setMid(value);
-            useMixerStore.getState().setChannelA({ mid: value });
-        },
-    };
-
-    map['177-9'] = {
+    map['177-2'] = {
         action: 'Deck A — Low EQ',
         handler: (value, deckA) => {
             deckA.eq.setLow(value);
@@ -643,7 +635,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['178-7'] = {
+    map['178-4'] = {
         action: 'Deck B — High EQ',
         handler: (value, _da, deckB) => {
             deckB.eq.setHigh(value);
@@ -651,15 +643,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['178-8'] = {
-        action: 'Deck B — Mid EQ',
-        handler: (value, _da, deckB) => {
-            deckB.eq.setMid(value);
-            useMixerStore.getState().setChannelB({ mid: value });
-        },
-    };
-
-    map['178-9'] = {
+    map['178-2'] = {
         action: 'Deck B — Low EQ',
         handler: (value, _da, deckB) => {
             deckB.eq.setLow(value);
@@ -668,7 +652,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // Gain knobs
-    map['177-10'] = {
+    map['177-5'] = {
         action: 'Deck A — Gain',
         handler: (value, deckA) => {
             deckA.setGain(value);
@@ -676,7 +660,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['178-10'] = {
+    map['178-5'] = {
         action: 'Deck B — Gain',
         handler: (value, _da, deckB) => {
             deckB.setGain(value);
@@ -685,7 +669,7 @@ export function buildMidiMap(): MidiMap {
     };
 
     // Filter knobs
-    map['177-6'] = {
+    map['177-1'] = {
         action: 'Deck A — Filter',
         handler: (value, deckA) => {
             deckA.eq.setFilter(value);
@@ -693,7 +677,7 @@ export function buildMidiMap(): MidiMap {
         },
     };
 
-    map['178-6'] = {
+    map['178-1'] = {
         action: 'Deck B — Filter',
         handler: (value, _da, deckB) => {
             deckB.eq.setFilter(value);
